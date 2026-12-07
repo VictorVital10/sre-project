@@ -8,3 +8,7 @@
 
 ![ServiceDown firing](docs/alert-service-down.png)
 ![HighErrorRate firing](docs/alert-error-rate.png)
+
+### Notification
+
+![Discord notification: firing and resolved](docs/discord-notification.png)
