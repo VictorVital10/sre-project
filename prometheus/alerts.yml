@@ -1,0 +1,23 @@
+groups:
+  - name: sre-app-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job="sre-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "sre-app is down"
+          description: "Prometheus cannot scrape sre-app for more than 1 minute."
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total[5m])) > 0.01
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate on sre-app"
+          description: "More than 1% of requests are failing, which violates the 99% SLO."
