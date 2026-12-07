@@ -3,3 +3,8 @@
 ## Dashboard
 
 ![Grafana dashboard with the 3 Golden Signals](docs/grafana-dashboard.png)
+
+## Alerts
+
+![ServiceDown firing](docs/alert-service-down.png)
+![HighErrorRate firing](docs/alert-error-rate.png)
