@@ -1,3 +1,4 @@
+import os
 import random
 import time
 
@@ -5,6 +6,8 @@ from flask import Flask, Response, request
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
 app = Flask(__name__)
+
+ERROR_RATE = float(os.getenv("ERROR_RATE", "0.0"))
 
 # Métricas que o Prometheus vai coletar
 REQUESTS = Counter("http_requests_total", "Total de requisicoes", ["path", "status"])
@@ -27,7 +30,7 @@ def record_metrics(response):
 @app.route("/")
 def home():
     time.sleep(random.uniform(0.01, 0.3))  # simula tempo de processamento
-    if random.random() < 0.10:             # 10% das vezes dá erro de propósito
+    if random.random() < ERROR_RATE:             # 10% das vezes dá erro de propósito
         return "Erro simulado", 500
     return "Ola! O site esta funcionando."
 
