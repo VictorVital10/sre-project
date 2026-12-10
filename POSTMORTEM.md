@@ -24,6 +24,11 @@ A configuration change set `ERROR_RATE=0.3` on `sre-app`, making about 30% of re
 | 20:28 | Rollback: `ERROR_RATE` set back to `0.0` |
 | 20:29 | Grafana error rate at 0%; load test shows 0 errors out of 200 |
 
+### Evidence
+Grafana dashboard (left) and Prometheus alerts (right) during the incident, with `HighErrorRate` firing.
+
+![Dashboard and alerts during the incident](docs/incident-high-error-rate.png)
+
 ## Root cause
 The faulty value was deployed in a single step, with no validation and no gradual rollout. The application reads `ERROR_RATE` from an environment variable, so a bad value took effect immediately for all traffic.
 
